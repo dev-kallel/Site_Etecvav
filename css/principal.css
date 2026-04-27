@@ -1,0 +1,96 @@
+* {
+    margin: 0px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("../imagens/fundo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+
+}
+body:before { /*Coloca a Sombra*/
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    background-color: rgba(0, 0, 0, 0.4) ;
+    z-index: 1;
+}
+.menu {
+    color: white;
+    width: 250px;
+    background-color: rgba(0, 0, 0, 0.6);
+    position: fixed;
+    height: 100%;
+    padding: 20px;
+    z-index: 2;
+}
+
+.menu h2 { /*Centralizar título do menu*/
+    text-align: center;
+}
+
+.menu ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.menu ul li{  /*Espaçamento vertical de cada li*/
+    margin: 15px 0px;
+}
+
+.menu ul li a{
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block; /*Faz o link ocupar toda área do item disponível*/
+    transition: background-color 0.3s, box-shadow 0.3s; /*Transição das cores, soombra e letra*/
+    border-radius: 15px; /*Cantos arredondados*/
+}
+.menu ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.5);
+}
+.image-container img {
+    width: 100%;      /*Ajusta a imagem 100% da capacidade*/
+    height: 100%;    /*Ajusta para 100% da altura da imagem*/
+    object-fit: cover;    /*Mantém a proporção da imagem*/
+}
+.image-container {
+    position: relative;
+    margin: 20px;
+    width: 350px;
+    transition: transform 0.3s, box-shadow 0.3s;    /*Transição quando mouse em cima*/
+
+}
+.image-container:hover {
+    transform: translate(-10px);        /*Move div para cima*/
+    box-shadow: 0 20px 40px rgba(255, 255, 255, 0.9);       /*Aumenta o efeito da sombra*/
+}
+.content {
+    margin-left: 250px; /*Espaço para menu*/
+    padding: 20px;
+    display: flex;           /*Conteúdo um ao lado do outro*/
+    flex-wrap: wrap;          /*Permite os itens quebrarem para próxima linha*/
+    justify-content: center; 
+    position: relative;     /*Necessário para o z-index da divs*/
+    z-index: 2;             /*Coloca o conteúdo acima da sombra*/
+}
+.caption {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;           /*Ocupar toda a largura*/
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;           /* Usar flexbox para centralizar o texto*/
+    align-items: center;     /*Centralizar Verticalmente*/
+    font-size: 14px;         
+    color: white;
+    padding: 15px;
+}
